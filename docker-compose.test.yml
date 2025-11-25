@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    depends_on:
+      - mongo
+      - elasticsearch
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/reddit-clone
+      - JWT_SECRET=your_jwt_secret_key_here
+    command: npm test
+    # Use the same network as other services
+    network_mode: bridge
+
+# Reuse the same volumes defined in the main compose file
+volumes:
+  mongo_data:
+  elasticsearch_data:

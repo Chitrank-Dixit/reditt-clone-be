@@ -1,0 +1,17 @@
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files and install dependencies
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+# Copy source code
+COPY . .
+
+# Install dev dependencies for testing
+RUN npm install --only=dev
+
+# Run tests
+CMD ["npm", "test"]
